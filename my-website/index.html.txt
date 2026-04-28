@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Silhouwitz Community</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Silhouwitz</div>
+    <div id="userStatus" class="user-status">비로그인</div>
+  </header>
+
+  <main class="app">
+    <section class="auth-panel">
+      <h1>Fashion Community Feed</h1>
+      <p>회원가입 후 닉네임으로 로그인하면 콘텐츠를 올릴 수 있습니다.</p>
+
+      <div class="auth-grid">
+        <form id="signupForm">
+          <h2>회원가입</h2>
+          <input id="signupId" type="text" placeholder="아이디" required />
+          <input id="signupNickname" type="text" placeholder="닉네임" required />
+          <input id="signupPassword" type="password" placeholder="비밀번호" required />
+          <input id="adminCode" type="password" placeholder="관리자 코드 선택 입력" />
+          <button type="submit">가입하기</button>
+        </form>
+
+        <form id="loginForm">
+          <h2>로그인</h2>
+          <input id="loginId" type="text" placeholder="아이디" required />
+          <input id="loginPassword" type="password" placeholder="비밀번호" required />
+          <button type="submit">로그인</button>
+          <button id="logoutBtn" type="button">로그아웃</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="write-panel">
+      <h2>콘텐츠 올리기</h2>
+      <p class="notice">사진, 영상, 노래는 파일 업로드가 아니라 URL 입력 방식입니다.</p>
+
+      <form id="postForm">
+        <input id="postTitle" type="text" placeholder="제목" required />
+        <textarea id="postContent" placeholder="내용" required></textarea>
+        <input id="imageUrl" type="url" placeholder="사진 URL 선택 입력" />
+        <input id="videoUrl" type="url" placeholder="영상 URL 선택 입력" />
+        <input id="audioUrl" type="url" placeholder="노래/오디오 URL 선택 입력" />
+        <button type="submit">등록</button>
+      </form>
+    </section>
+
+    <section class="feed-panel">
+      <h2>Feed</h2>
+      <div id="feed" class="feed"></div>
+    </section>
+
+    <section id="adminPanel" class="admin-panel hidden">
+      <h2>관리자 패널</h2>
+      <div id="memberList"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
